@@ -1,0 +1,514 @@
+{
+  "name": "un-security-council-vetoes",
+  "title": "UN Security Council Vetoes by Country",
+  "description": "Every veto cast in the UN Security Council since 1946, by country, date, draft and topic. The Soviet Union and Russia have cast about 160 and the United States 95; Britain and France have cast none since 1989.",
+  "keywords": [
+    "un security council vetoes",
+    "un veto list",
+    "security council veto by country",
+    "us vetoes at the un",
+    "russia vetoes un",
+    "list of vetoed resolutions",
+    "permanent members",
+    "united nations data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-3.0",
+      "title": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+      "path": "https://creativecommons.org/licenses/by/3.0/igo/legalcode"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UN Peace and Security Data Hub, Security Council Data: Vetoes Since 1946",
+      "path": "https://data.humdata.org/dataset/dppa-scvetoes"
+    },
+    {
+      "title": "UN Peace and Security Data Hub, Voting Records of the United Nations Security Council",
+      "path": "https://data.humdata.org/dataset/dppa-scvotes"
+    },
+    {
+      "title": "UN Dag Hammarskjöld Library, Security Council veto list (used as a check)",
+      "path": "https://research.un.org/en/docs/sc/quick/veto"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 1200,
+    "gate": {
+      "minRows": 274,
+      "key": "id",
+      "maxKeyLoss": 0,
+      "dateField": "date",
+      "resources": {
+        "data/member-vetoes.csv": {
+          "minRows": 332,
+          "key": [
+            "id",
+            "member"
+          ],
+          "dateField": "date"
+        },
+        "data/vetoes-by-year.csv": {
+          "minRows": 405,
+          "key": [
+            "year",
+            "member"
+          ],
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/vetoes.csv",
+      "name": "vetoes",
+      "title": "Every veto, one row per vetoed vote",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "The UN file's own number for the vetoed vote.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the vote. For a meeting held over several days, the source gives the last day."
+          },
+          {
+            "name": "draft_symbol",
+            "type": "string",
+            "description": "UN document symbol of the vetoed draft, such as S/2022/155. For some early votes and oral amendments it is the meeting record that holds the text."
+          },
+          {
+            "name": "draft_as_listed",
+            "type": "string",
+            "description": "The draft exactly as the UN file describes it, including notes on parts, amendments and page numbers."
+          },
+          {
+            "name": "draft_url",
+            "type": "string",
+            "description": "Link to that document in the UN's document system."
+          },
+          {
+            "name": "meeting_symbol",
+            "type": "string",
+            "description": "UN document symbol of the meeting record. The three 2020 votes held in writing point to a letter instead."
+          },
+          {
+            "name": "meeting_url",
+            "type": "string",
+            "description": "Link to the meeting record, as given by the UN."
+          },
+          {
+            "name": "member_count",
+            "type": "integer",
+            "description": "How many permanent members voted against.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "members",
+            "type": "string",
+            "description": "The permanent members that voted against, separated by semicolons."
+          },
+          {
+            "name": "agenda_item",
+            "type": "string",
+            "description": "Formal agenda item under which the vote was held."
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "description": "Short topic name given by the UN for grouping, based on the agenda item."
+          },
+          {
+            "name": "votes_for",
+            "type": "integer",
+            "description": "Votes in favour. Blank before 1992 and for three amendments the UN voting file doesn't cover.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 15
+            }
+          },
+          {
+            "name": "votes_against",
+            "type": "integer",
+            "description": "Votes against, permanent and elected members together. Blank before 1992 and for three amendments the UN voting file doesn't cover.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 15
+            }
+          },
+          {
+            "name": "abstentions",
+            "type": "integer",
+            "description": "Abstentions. Blank before 1992 and for three amendments the UN voting file doesn't cover.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/member-vetoes.csv",
+      "name": "member-vetoes",
+      "title": "Every veto by country, one row per country and vetoed vote",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id",
+          "member"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "The UN file's own number for the vetoed vote.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the vote. For a meeting held over several days, the source gives the last day."
+          },
+          {
+            "name": "member",
+            "type": "string",
+            "description": "Permanent member that voted against. Russia/USSR and China each cover one seat throughout.",
+            "constraints": {
+              "enum": [
+                "Russia/USSR",
+                "United States",
+                "United Kingdom",
+                "China",
+                "France"
+              ]
+            }
+          },
+          {
+            "name": "cast_as",
+            "type": "string",
+            "description": "Who held the seat on that date: USSR or Russian Federation, Republic of China or People's Republic of China; otherwise the same as member."
+          },
+          {
+            "name": "member_count",
+            "type": "integer",
+            "description": "How many permanent members voted against the same proposal; 1 means it vetoed alone.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "draft_symbol",
+            "type": "string",
+            "description": "UN document symbol of the vetoed draft, such as S/2022/155. For some early votes and oral amendments it is the meeting record that holds the text."
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "description": "Short topic name given by the UN for grouping, based on the agenda item."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/vetoes-by-year.csv",
+      "name": "vetoes-by-year",
+      "title": "Vetoes per year by country, zeros included",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "member"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "member",
+            "type": "string",
+            "description": "Permanent member.",
+            "constraints": {
+              "enum": [
+                "Russia/USSR",
+                "United States",
+                "United Kingdom",
+                "China",
+                "France"
+              ]
+            }
+          },
+          {
+            "name": "vetoes",
+            "type": "integer",
+            "description": "Vetoes the member cast that year. A joint veto counts once for each member.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "vetoes-by-decade",
+      "title": "The Soviet Union cast most early vetoes; since 1970 the US leads with 95",
+      "description": "Vetoes per decade by permanent member; a joint veto counts once for each. Moscow cast 109 of them before the United States used its first, in March 1970. Britain and France have cast none since 1989. The 1940s start in 1946 and the 2020s run to October 2026, by when Russia had already matched its 2010s total.",
+      "resources": [
+        "vetoes-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.vetoes)",
+            "as": "n"
+          },
+          {
+            "calculate": "floor(datum.yr / 10) * 10 + 's'",
+            "as": "decade"
+          },
+          {
+            "calculate": "datum.member == 'Russia/USSR' ? 'Soviet Union / Russia' : datum.member",
+            "as": "m"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "v"
+              }
+            ],
+            "groupby": [
+              "decade",
+              "m"
+            ]
+          },
+          {
+            "calculate": "indexof(['Soviet Union / Russia','United States','United Kingdom','France','China'], datum.m)",
+            "as": "o"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "decade",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0
+            },
+            "scale": {
+              "paddingInner": 0.25
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Vetoes cast",
+            "stack": "zero"
+          },
+          "color": {
+            "field": "m",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Soviet Union / Russia",
+                "United States",
+                "United Kingdom",
+                "France",
+                "China"
+              ],
+              "range": [
+                "#111827",
+                "#2563eb",
+                "#8b929d",
+                "#b6bcc6",
+                "#dde1e6"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "order": {
+            "field": "o",
+            "type": "quantitative"
+          },
+          "tooltip": [
+            {
+              "field": "decade",
+              "title": "Decade"
+            },
+            {
+              "field": "m",
+              "title": "Member"
+            },
+            {
+              "field": "v",
+              "title": "Vetoes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "topics-since-1990",
+      "title": "24 of the 28 US vetoes since 1990 were about Israel and the Palestinians",
+      "description": "Vetoes since 1990 by topic and member; a joint veto counts once for each. The 24 include the 2024 bid for Palestinian UN membership. For Russia the largest topic is Syria, with 18 of 44 vetoes, 10 of them joined by China. Nobody else has used the veto since 1990.",
+      "resources": [
+        "member-vetoes"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "utcyear(toDate(datum.date))",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1990"
+          },
+          {
+            "calculate": "indexof(['Middle East, including Palestinian question','Occupied Arab territories'], datum.topic) >= 0 || datum.draft_symbol == 'S/2024/312' ? 'Israel and the Palestinians' : datum.topic == 'Middle East (Syria)' ? 'Syria' : indexof(datum.topic, 'Ukraine') >= 0 ? 'Ukraine' : datum.topic == 'Non-proliferation/DPRK' ? 'North Korea' : datum.topic == 'Bosnia and Herzegovina' ? 'Bosnia' : 'Everything else'",
+            "as": "t"
+          },
+          {
+            "calculate": "datum.member == 'Russia/USSR' ? 'Russia' : datum.member",
+            "as": "m"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "v"
+              }
+            ],
+            "groupby": [
+              "t",
+              "m"
+            ]
+          },
+          {
+            "calculate": "indexof(['United States','Russia','China'], datum.m)",
+            "as": "o"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "y": {
+            "field": "t",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Israel and the Palestinians",
+              "Syria",
+              "Ukraine",
+              "North Korea",
+              "Bosnia",
+              "Everything else"
+            ],
+            "axis": {
+              "labelLimit": 220
+            },
+            "scale": {
+              "paddingInner": 0.3
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Vetoes cast since 1990",
+            "stack": "zero",
+            "axis": {
+              "tickCount": 7
+            }
+          },
+          "color": {
+            "field": "m",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "United States",
+                "Russia",
+                "China"
+              ],
+              "range": [
+                "#2563eb",
+                "#111827",
+                "#b6bcc6"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "order": {
+            "field": "o",
+            "type": "quantitative"
+          },
+          "tooltip": [
+            {
+              "field": "t",
+              "title": "Topic"
+            },
+            {
+              "field": "m",
+              "title": "Member"
+            },
+            {
+              "field": "v",
+              "title": "Vetoes"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

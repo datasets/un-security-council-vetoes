@@ -1,0 +1,28 @@
+{
+  "retrieved": "2026-12-22",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "dppa-scvetoes.csv",
+      "url": "https://data.humdata.org/dataset/f67cf146-1cda-44e3-b468-2b086d85cb5a/resource/12377ab6-e4de-46cb-98b5-7c89ba18115b/download/dppa-scvetoes.csv",
+      "bytes": 74352,
+      "sha256": "015dfcffad1f34378cf5d8dfc049195a1da88665465826e5a6baf5c43cc99a6b"
+    },
+    {
+      "name": "scvotes-vetoed.csv",
+      "url": "https://data.humdata.org/dataset/247debe6-dba4-49ea-bb42-85f9a84ea5c7/resource/1ee0af24-709d-45ce-b638-444ba902c36e/download/dppa-scvotes.csv",
+      "bytes": 746220,
+      "sha256": "1731db5f2ddf8574d863ab14c8e1c36f6b004d6611351cd8037b4c42f83ecfdf",
+      "extract": "rows whose outcome is a veto; bytes and sha256 are of the full file"
+    },
+    {
+      "name": "library-differences.csv",
+      "url": "https://research.un.org/en/docs/sc/quick/veto",
+      "bytes": 201831,
+      "sha256": "b205c8787fd12d723178c28479f896b7aee9ff8536348ea1953f7b1eb3706f9f",
+      "rows": 252,
+      "starred": 15,
+      "extract": "only days whose counts differ; bytes and sha256 are of the Library's table"
+    }
+  ]
+}
