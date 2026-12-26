@@ -283,7 +283,7 @@
   "views": [
     {
       "name": "vetoes-by-decade",
-      "title": "The Soviet Union cast most early vetoes; since 1970 the US leads with 95",
+      "title": "The Soviet Union cast most early vetoes; since 1970 the US has cast the most",
       "description": "Vetoes per decade by permanent member; a joint veto counts once for each. Moscow cast 109 of them before the United States used its first, in March 1970. Britain and France have cast none since 1989. The 1940s start in 1946 and the 2020s run to October 2026, by when Russia had already matched its 2010s total.",
       "resources": [
         "vetoes-by-year"

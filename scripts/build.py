@@ -4,7 +4,7 @@
 vetoes.csv: one row per vetoed vote. member-vetoes.csv: one row per member per vetoed vote.
 vetoes-by-year.csv: count for each year and member, zeros included. Stops if the columns change, ids
 repeat, a flag disagrees with the member count, a member's "no" is missing from the voting file, a
-vetoed draft in the voting file is not in the list, or the Library's list disagrees in a new place.
+vetoed draft in the voting file is not in the list after 60 days, or the Library's list disagrees in a new place.
 """
 import csv, datetime, json, pathlib, re
 
@@ -89,10 +89,13 @@ for r in src:
     vetoes.append([r["id"], date, symbol, r["draft_res#"], "https://docs.un.org/en/" + symbol, meeting, r["url_for_record"],
                    len(members), "; ".join(members), r["agenda"], r["short_agenda"], *counts])
     casts += [[r["id"], date, m, cast_as(m, date), len(members), symbol, r["short_agenda"]] for m in members]
-if used != tally.keys():
-    die(f"vetoed drafts in the voting file but not in the veto list: {sorted(tally.keys() - used)}")
-
 recent = (datetime.date.today() - datetime.timedelta(days=60)).isoformat()
+# The UN adds a new veto to its voting file days before its veto list, so allow a recent gap.
+missing = sorted(tally.keys() - used)
+if any(tally[s]["date"] < recent for s in missing):
+    die(f"vetoed drafts in the voting file but not in the veto list: {missing}")
+if missing:
+    print(f"WARNING: not yet in the UN's veto list: {missing}")
 with open(A / "library-differences.csv", newline="", encoding="utf-8") as f:
     new = [r for r in csv.DictReader(f) if r["date"] not in KNOWN and r["date"] < recent]
 if new:
