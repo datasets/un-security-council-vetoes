@@ -369,7 +369,9 @@
               ]
             },
             "legend": {
-              "orient": "top"
+              "orient": "top",
+              "columns": 3,
+              "labelLimit": 330
             }
           },
           "order": {
@@ -486,7 +488,9 @@
               ]
             },
             "legend": {
-              "orient": "top"
+              "orient": "top",
+              "columns": 3,
+              "labelLimit": 330
             }
           },
           "order": {
